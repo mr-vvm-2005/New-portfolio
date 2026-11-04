@@ -13,6 +13,7 @@ interface Project {
     github: string;
     tags: string[];
     image: string;
+    badge?: string;
 }
 
 const projects: Project[] = [
@@ -55,6 +56,15 @@ const projects: Project[] = [
         github: "https://github.com/mr-vvm-2005/RSM-Traders.git",
         tags: ["HTML5", "CSS3", "JavaScript", "Netlify", "SEO"],
         image: getAssetPath("/previews/rsm-traders.png"),
+    },
+    {
+        title: "Thendral Day Out – Private Recreation & Business Website",
+        description: "Designed and developed a responsive business website for Thendral Day Out, a private family recreation destination in Panpoli, Tenkasi. Features a facility showcase, swimming pool & kids area info, photo gallery, booking availability calendar, WhatsApp & call integration, Google Maps directions, pricing offers, and an FAQ section.",
+        link: "https://thendral-day-out.vercel.app/",
+        github: "https://github.com/mr-vvm-2005",
+        tags: ["Next.js", "React", "Tailwind CSS", "TypeScript", "Vercel"],
+        image: getAssetPath("/previews/thendral-day-out.png"),
+        badge: "Client Project",
     },
 ];
 
@@ -122,6 +132,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                             className="object-cover transition-transform duration-500 ease-in-out opacity-70 group-hover:opacity-100 group-hover:scale-105"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D1A]/80 to-transparent z-10" />
+                        {project.badge && (
+                            <span className="absolute top-3 right-3 z-20 text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-accent-violet/90 text-white border border-white/10 shadow">
+                                {project.badge}
+                            </span>
+                        )}
                     </>
                 )}
             </div>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { motion } from "framer-motion";
 import { User, MapPin, Calendar, Globe, Languages, Code, Database, Cpu, Server, Layers, Workflow, Terminal } from "lucide-react";
@@ -17,9 +17,9 @@ const techStack = [
 ];
 
 const stats = [
-    { value: "2",   label: "Internships" },
-    { value: "24+", label: "Certifications" },
-    { value: "5",   label: "Projects Built" },
+    { value: "3",   label: "Internships" },
+    { value: "25+", label: "Certifications" },
+    { value: "6+",  label: "Projects Built" },
     { value: "3+",  label: "Years Learning" },
 ];
 
@@ -134,13 +134,14 @@ export default function About() {
                                     Hi, I am Vetrivel Murugan P, a Full Stack Developer based in Tamil Nadu, India. Currently pursuing my B.Tech in Information Technology at Dr. Sivanthi Aditanar College of Engineering, I specialize in building responsive, user-centric web applications and robust digital platforms.
                                 </p>
                                 <p>
-                                    I have completed <span className="text-[#6C63FF] font-semibold">2 internships</span> — a Full Stack Development internship at{" "}
+                                    I have completed <span className="text-[#6C63FF] font-semibold">3 internships</span> — a Full Stack Development internship at{" "}
                                     <span className="text-white border-b border-white/20">IPCS Global</span>, and a Virtual Web & Data Engineering internship at{" "}
-                                    <span className="text-white border-b border-white/20">Adroit Technologies</span>. I am also enrolled in the{" "}
+                                    <span className="text-white border-b border-white/20">Adroit Technologies</span>, and a Data Analytics with AI internship at{" "}
+                                    <span className="text-white border-b border-white/20">IBM SkillsBuild</span> (in collaboration with IBM, AICTE &amp; BharatCares). I am also enrolled in the{" "}
                                     <span className="text-[#00D4FF]">NxtWave CCBP 4.0 Full Stack Program</span> to master advanced software architecture.
                                 </p>
                                 <p>
-                                    Beyond academia, I work as a Freelance Full Stack Developer and founded <a href="https://www.instagram.com/site_studio.in/" target="_blank" rel="noopener noreferrer" className="text-accent-blue font-semibold hover:underline">site studio.in</a>, where I build high-performance retail catalogs, business landing pages, and custom templates for local clients.
+                                    Beyond academia, I work as a Freelance Full Stack Developer and founded <a href="https://www.instagram.com/site_studio.in/" target="_blank" rel="noopener noreferrer" className="text-accent-blue font-semibold hover:underline">site studio.in</a>, where I build high-performance retail catalogs, business landing pages, and custom web solutions for regional clients — including <span className="text-white border-b border-white/20">Thendral Day Out</span> and <span className="text-white border-b border-white/20">RSM Traders</span>.
                                 </p>
                             </div>
 
@@ -196,3 +197,6 @@ export default function About() {
         </section>
     );
 }
+
+
+

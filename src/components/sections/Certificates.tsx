@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { motion } from "framer-motion";
 import { Award, ExternalLink } from "lucide-react";
@@ -11,6 +11,14 @@ type Category = "All" | "Frontend" | "Backend" | "AI/ML" | "Tools" | "Internship
 const categories: Category[] = ["All", "Frontend", "Backend", "AI/ML", "Tools", "Internship"];
 
 const certificates = [
+    {
+        title: "IBM SkillsBuild – Data Analytics with AI Internship",
+        issuer: "IBM SkillsBuild | IBM, AICTE & BharatCares",
+        date: "17 Aug 2026 – 30 Sep 2026",
+        category: "Internship" as Category,
+        link: "https://skillsbuild.org/",
+        highlight: true,
+    },
     {
         title: "Docker Foundations Professional Certificate",
         issuer: "LinkedIn Learning & Docker",
@@ -214,7 +222,7 @@ export default function Certificates() {
                         <p className="text-white/40 text-sm md:text-base">Validated expertise through globally recognized organizations.</p>
                     </div>
                     <div className="text-accent-blue font-mono text-xs md:text-sm tracking-widest uppercase">
-                        24 Total Verified
+                        25 Total Verified
                     </div>
                 </div>
 
@@ -289,3 +297,4 @@ export default function Certificates() {
         </section>
     );
 }
+
