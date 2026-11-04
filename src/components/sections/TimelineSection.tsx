@@ -54,6 +54,18 @@ const timelineData: TimelineItem[] = [
         completed: false,
     },
     {
+        id: "exp-ibm",
+        type: "Experience",
+        title: "Data Analytics with AI Intern",
+        subtitle: "IBM SkillsBuild (IBM, AICTE & BharatCares)",
+        location: "Remote",
+        date: "17 Aug 2026 – 30 Sep 2026",
+        details: "Completed an intensive 6-week internship program covering data analytics, data preparation, visualization, and AI fundamentals. Identified actionable insights from structured data to drive practical use cases and decision-making.",
+        icon: <Briefcase size={18} />,
+        badge: "Internship Certificate",
+        completed: true,
+    },
+    {
         id: "exp-2",
         type: "Experience",
         title: "Virtual Web & Data Engineering Intern",
