@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion";
 import { User, MapPin, Calendar, Globe, Languages, Code, Database, Cpu, Server, Layers, Workflow, Terminal } from "lucide-react";
 import Image from "next/image";
 import { getAssetPath } from "@/lib/utils";
@@ -24,6 +24,26 @@ const stats = [
 ];
 
 export default function About() {
+    const prefersReducedMotion = useReducedMotion();
+    const tiltX = useMotionValue(0);
+    const tiltY = useMotionValue(0);
+    const springX = useSpring(tiltX, { stiffness: 150, damping: 20 });
+    const springY = useSpring(tiltY, { stiffness: 150, damping: 20 });
+    const rotateX = useTransform(springY, [-0.5, 0.5], ["8deg", "-8deg"]);
+    const rotateY = useTransform(springX, [-0.5, 0.5], ["-8deg", "8deg"]);
+
+    const handleCardMove = (e: React.MouseEvent<HTMLDivElement>) => {
+        if (prefersReducedMotion) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        tiltX.set((e.clientX - rect.left) / rect.width - 0.5);
+        tiltY.set((e.clientY - rect.top) / rect.height - 0.5);
+    };
+
+    const handleCardLeave = () => {
+        tiltX.set(0);
+        tiltY.set(0);
+    };
+
     const details = [
         { icon: <Calendar size={16} />, label: "DOB",         value: "11 September 2005" },
         { icon: <Globe size={16} />,    label: "Nationality", value: "Indian" },
@@ -57,53 +77,68 @@ export default function About() {
                 {/* Main grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
-                    {/* Left — Profile orbit */}
+                    {/* Left — Profile 3D card & subtle orbit */}
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
+                        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.8 }}
                         viewport={{ once: true }}
                         className="lg:col-span-5 flex justify-center"
+                        style={{ perspective: 1000 }}
                     >
-                        <div className="relative w-[280px] h-[280px] sm:w-[320px] sm:h-[320px] md:w-[380px] md:h-[380px] flex items-center justify-center">
+                        <motion.div
+                            onMouseMove={handleCardMove}
+                            onMouseLeave={handleCardLeave}
+                            style={prefersReducedMotion ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
+                            className="relative w-[296px] h-[296px] max-w-[calc(100vw-3rem)] aspect-square sm:w-[368px] sm:h-[368px] md:w-[416px] md:h-[416px] flex items-center justify-center rounded-[2.5rem] glass border border-white/[0.06] shadow-2xl shadow-black/40"
+                        >
                             {/* Outer ring */}
-                            <div className="absolute inset-0 rounded-full border border-white/5" />
+                            <div className="absolute inset-2.5 rounded-full border border-white/5" />
                             {/* Inner dashed ring */}
-                            <div className="absolute inset-[14%] rounded-full border border-white/5 border-dashed" />
+                            <div className="absolute inset-[8%] rounded-full border border-white/5 border-dashed" />
 
-                            {/* Profile image */}
-                            <div className="relative w-36 h-36 sm:w-44 sm:h-44 md:w-52 md:h-52 rounded-full z-20">
-                                <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#6C63FF] to-[#00D4FF] animate-pulse blur-lg opacity-40" />
-                                <div className="relative w-full h-full rounded-full overflow-hidden border-2 border-white/20 hover:border-accent-blue transition-colors duration-300 shadow-2xl shadow-[#6C63FF]/20 group">
+                            {/* Profile image — enlarged and face centered clearly */}
+                            <div
+                                className="relative w-[216px] h-[216px] sm:w-[272px] sm:h-[272px] md:w-[308px] md:h-[308px] rounded-full z-20 p-[3px] shadow-2xl shadow-[#6C63FF]/25"
+                                style={{ transform: "translateZ(24px)" }}
+                            >
+                                {/* Soft ambient glow */}
+                                <div className="absolute -inset-2.5 rounded-full bg-gradient-to-tr from-[#6C63FF]/35 via-[#8b5cf6]/20 to-[#00D4FF]/30 blur-xl opacity-75 pointer-events-none" />
+                                {/* Subtle animated gradient ring */}
+                                <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#6C63FF] via-[#00D4FF] to-[#8b5cf6] opacity-80 animate-spin-slow" />
+                                {/* Clean circular crop of full-size uploaded photo */}
+                                <div className="relative w-full h-full rounded-full overflow-hidden bg-[#0D0D1A] border-2 border-[#0D0D1A] group">
                                     <Image
                                         src={getAssetPath("/profile.jpg")}
-                                        alt="Vetrivel Murugan P - Full Stack Developer Portfolio Picture"
+                                        alt="Vetrivel Murugan P - Full Stack Developer Profile Photograph"
                                         fill
-                                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                                        priority
+                                        unoptimized
+                                        className="object-cover object-top scale-[1.7] origin-top transition-transform duration-500 group-hover:scale-[1.76]"
                                     />
                                 </div>
                             </div>
 
-                            {/* Orbiting tech icons */}
+                            {/* Calm orbiting tech icons framing the enlarged portrait */}
                             <motion.div
-                                animate={{ rotate: 360 }}
-                                transition={{ repeat: Infinity, ease: "linear", duration: 28 }}
-                                className="absolute inset-0 w-full h-full"
+                                animate={prefersReducedMotion ? undefined : { rotate: 360 }}
+                                transition={{ repeat: Infinity, ease: "linear", duration: 42 }}
+                                className="absolute inset-0 w-full h-full pointer-events-none"
                             >
                                 {techStack.map((tech, index) => {
                                     const angle = (index / techStack.length) * 360;
                                     return (
                                         <div
                                             key={index}
-                                            className="absolute top-1/2 left-1/2 w-8 h-8 sm:w-10 sm:h-10 -ml-4 sm:-ml-5 -mt-4 sm:-mt-5"
-                                            style={{ 
-                                                transform: `rotate(${angle}deg) translate(clamp(120px, 40vw, 155px)) rotate(-${angle}deg)` 
+                                            className="absolute top-1/2 left-1/2 w-7 h-7 sm:w-8 sm:h-8 -ml-3.5 sm:-ml-4 -mt-3.5 sm:-mt-4 pointer-events-auto"
+                                            style={{
+                                                transform: `rotate(${angle}deg) translate(clamp(124px, 37vw, 180px)) rotate(-${angle}deg)`
                                             }}
                                         >
                                             <motion.div
-                                                animate={{ rotate: -360 }}
-                                                transition={{ repeat: Infinity, ease: "linear", duration: 28 }}
-                                                whileHover={{ scale: 1.3 }}
+                                                animate={prefersReducedMotion ? undefined : { rotate: -360 }}
+                                                transition={{ repeat: Infinity, ease: "linear", duration: 42 }}
+                                                whileHover={prefersReducedMotion ? undefined : { scale: 1.25 }}
                                                 className="w-full h-full glass rounded-full flex items-center justify-center cursor-pointer hover:bg-white/10 transition-colors shadow-md"
                                                 title={tech.label}
                                             >
@@ -113,7 +148,7 @@ export default function About() {
                                     );
                                 })}
                             </motion.div>
-                        </div>
+                        </motion.div>
                     </motion.div>
 
                     {/* Right — Content */}

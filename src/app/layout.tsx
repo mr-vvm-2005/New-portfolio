@@ -42,7 +42,7 @@ export default function RootLayout({
                 <link rel="sitemap" type="application/xml" href="/New-portfolio/sitemap.xml" />
                 <meta name="google-site-verification" content="TtiPYJxbGH25dlDgDVrU5oOYn_RVsVWmYZPHHdew_ak" />
                 <meta name="author" content="Vetrivel Murugan P" />
-                <link rel="manifest" href="./manifest.json" />
+                <link rel="manifest" href="/New-portfolio/manifest.json" />
                 <meta name="keywords" content="VVM, Mr VVM, Mr.VVM, mr-vvm, mr_vvm, vetri, vetrivel, vetrivelvvm, pkvetrivel, Vetrivel Murugan, Vetrivel Murugan P, Full Stack Developer, Portfolio" />
                 <script 
                     type="application/ld+json"

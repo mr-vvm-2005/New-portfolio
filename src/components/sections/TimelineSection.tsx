@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { GraduationCap, Briefcase, Award } from "lucide-react";
 
 interface TimelineItem {
@@ -106,51 +106,59 @@ const timelineData: TimelineItem[] = [
         subtitle: "Dr. Sivanthi Aditanar College of Engineering",
         location: "Tiruchendur",
         date: "2023 – 2027",
-        icon: <GraduationCap size={18} />,
-    },
-    {
-        id: "edu-2",
-        type: "Education",
-        title: "Schooling",
-        subtitle: "Shriram Vidhalaya Higher Secondary School",
-        location: "Tenkasi",
-        date: "Completion: 2023",
+        details: "Pursuing Bachelor of Technology in Information Technology (CGPA: 7.7), focused on Full Stack Software Development, Data Structures, and Cloud Technologies.",
         icon: <GraduationCap size={18} />,
     },
 ];
 
 export default function TimelineSection() {
+    const prefersReducedMotion = useReducedMotion();
+
     return (
         <section id="journey" className="py-24 px-6 relative overflow-hidden">
             <div className="max-w-6xl mx-auto">
-                <div className="text-center mb-20">
+                <motion.div
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6 }}
+                    viewport={{ once: true }}
+                    className="text-center mb-20"
+                >
                     <h2 className="text-3xl md:text-5xl font-bold mb-4 tracking-tight">
                         Journey <span className="text-accent-violet">&</span> Milestones
                     </h2>
                     <p className="text-white/40 font-mono text-xs tracking-widest uppercase">The evolution of my professional career</p>
-                </div>
+                </motion.div>
 
                 <div className="relative max-w-4xl mx-auto">
                     {/* Centered Vertical Line */}
-                    <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-accent-violet/50 via-white/10 to-transparent -translate-x-1/2" />
+                    <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-accent-violet/60 via-accent-blue/25 to-transparent -translate-x-1/2" />
 
-                    <div className="space-y-12">
+                    <div className="space-y-10 md:space-y-12">
                         {timelineData.map((item, index) => (
                             <motion.div
                                 key={item.id}
-                                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                                whileInView={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.8, delay: index * 0.1 }}
-                                viewport={{ once: true }}
+                                initial={
+                                    prefersReducedMotion
+                                        ? false
+                                        : { opacity: 0, y: 28, x: index % 2 === 0 ? -24 : 24 }
+                                }
+                                whileInView={{ opacity: 1, y: 0, x: 0 }}
+                                transition={{ duration: 0.65, delay: Math.min(index * 0.08, 0.3), ease: "easeOut" }}
+                                viewport={{ once: true, amount: 0.15 }}
                                 className={`relative flex items-center w-full ${index % 2 === 0 ? "md:flex-row-reverse" : ""}`}
                             >
                                 {/* Content Area */}
                                 <div className={`w-full md:w-1/2 ${index % 2 === 0 ? "md:pr-12 md:text-right pl-20 md:pl-0" : "md:pl-12 md:text-left pl-20 md:pl-0"}`}>
-                                    <div className="glass p-6 md:p-8 rounded-3xl border border-white/5 hover:border-accent-violet/30 transition-all group relative overflow-hidden">
+                                    <motion.div
+                                        whileHover={prefersReducedMotion ? undefined : { y: -4, scale: 1.01 }}
+                                        transition={{ type: "spring", stiffness: 260, damping: 22 }}
+                                        className="glass p-6 md:p-8 rounded-3xl border border-white/5 hover:border-accent-violet/35 transition-colors group relative overflow-hidden shadow-lg shadow-black/20"
+                                    >
                                         {/* Hover Gradient Background */}
-                                        <div className="absolute inset-0 bg-gradient-to-br from-accent-violet/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                                        <div className="absolute inset-0 bg-gradient-to-br from-accent-violet/10 via-transparent to-accent-cyan/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-                                        <div className={`flex flex-wrap gap-2 mb-4 ${index % 2 === 0 ? "md:justify-end" : ""}`}>
+                                        <div className={`relative z-10 flex flex-wrap gap-2 mb-4 ${index % 2 === 0 ? "md:justify-end" : ""}`}>
                                             <span className="inline-block px-3 py-1 rounded-full bg-accent-violet/10 text-accent-violet text-[10px] font-bold tracking-widest uppercase">
                                                 {item.type} | {item.date}
                                             </span>
@@ -161,32 +169,34 @@ export default function TimelineSection() {
                                             )}
                                         </div>
 
-                                        <h3 className="text-xl md:text-2xl font-bold text-white mb-2 group-hover:text-accent-violet transition-colors">
+                                        <h3 className="relative z-10 text-xl md:text-2xl font-bold text-white mb-2 group-hover:text-accent-violet transition-colors">
                                             {item.title}
                                         </h3>
-                                        <div className="text-white/60 font-medium mb-4 flex items-center gap-2 lg:justify-inherit">
-                                            <span className="text-accent-violet/50">{item.icon}</span>
+                                        <div className={`relative z-10 text-white/60 font-medium mb-3 flex items-center gap-2 ${index % 2 === 0 ? "md:justify-end" : ""}`}>
+                                            <span className="text-accent-violet/70">{item.icon}</span>
                                             {item.subtitle}
                                         </div>
-                                        <div className="text-sm text-white/40 mb-4">{item.location}</div>
+                                        <div className="relative z-10 text-sm text-white/40 mb-3">{item.location}</div>
                                         {item.details && (
-                                            <div className="text-sm text-white/50 leading-relaxed font-light mb-4">{item.details}</div>
+                                            <div className="relative z-10 text-sm text-white/55 leading-relaxed font-light mb-4">{item.details}</div>
                                         )}
                                         {item.badge && (
-                                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-blue/10 text-accent-blue text-[10px] font-bold tracking-widest uppercase border border-accent-blue/20">
+                                            <span className="relative z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-blue/10 text-accent-blue text-[10px] font-bold tracking-widest uppercase border border-accent-blue/20">
                                                 🏅 {item.badge}
                                             </span>
                                         )}
-                                    </div>
+                                    </motion.div>
                                 </div>
 
                                 {/* Timeline Dot with Icon */}
-                                <div className="absolute left-8 md:left-1/2 -translate-x-1/2 w-12 h-12 rounded-full glass border border-accent-violet/30 flex items-center justify-center bg-black z-20 shadow-[0_0_20px_rgba(139,92,246,0.2)] group">
+                                <div className="absolute left-8 md:left-1/2 -translate-x-1/2 w-12 h-12 rounded-full glass border border-accent-violet/40 flex items-center justify-center bg-[#0D0D1A] z-20 shadow-[0_0_20px_rgba(139,92,246,0.25)] group">
                                     <div className="text-accent-violet group-hover:scale-110 transition-transform">
                                         {item.icon}
                                     </div>
                                     {/* Animated Pulse Ring */}
-                                    <div className="absolute inset-0 rounded-full border border-accent-violet/50 animate-ping opacity-20" />
+                                    {!prefersReducedMotion && (
+                                        <div className="absolute inset-0 rounded-full border border-accent-violet/40 animate-ping opacity-20" />
+                                    )}
                                 </div>
                             </motion.div>
                         ))}

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion";
 import { ExternalLink, Github, ImageOff } from "lucide-react";
 import Image from "next/image";
 import { getAssetPath } from "@/lib/utils";
@@ -88,15 +88,17 @@ export default function Projects() {
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
     const [imgError, setImgError] = useState(false);
+    const prefersReducedMotion = useReducedMotion();
 
     const x = useMotionValue(0);
     const y = useMotionValue(0);
-    const mouseXSpring = useSpring(x);
-    const mouseYSpring = useSpring(y);
-    const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["8deg", "-8deg"]);
-    const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-8deg", "8deg"]);
+    const mouseXSpring = useSpring(x, { stiffness: 180, damping: 20 });
+    const mouseYSpring = useSpring(y, { stiffness: 180, damping: 20 });
+    const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["7deg", "-7deg"]);
+    const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-7deg", "7deg"]);
 
     const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+        if (prefersReducedMotion) return;
         const rect = e.currentTarget.getBoundingClientRect();
         x.set((e.clientX - rect.left) / rect.width - 0.5);
         y.set((e.clientY - rect.top) / rect.height - 0.5);
@@ -104,71 +106,75 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     const handleMouseLeave = () => { x.set(0); y.set(0); };
 
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: index * 0.1 }}
-            viewport={{ once: true }}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-            className="relative w-full max-w-[560px] glass rounded-3xl border border-white/5 overflow-hidden group"
-        >
-            {/* Project Image */}
-            <div className="h-52 bg-[#13132A] flex items-center justify-center overflow-hidden border-b border-white/5 relative">
-                {imgError ? (
-                    <div className="flex flex-col items-center gap-2 text-white/20">
-                        <ImageOff size={40} />
-                        <span className="text-xs uppercase tracking-widest">{project.title}</span>
+        <div className="w-full max-w-[560px]" style={{ perspective: 1000 }}>
+            <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: Math.min(index * 0.08, 0.3) }}
+                viewport={{ once: true, amount: 0.1 }}
+                onMouseMove={handleMouseMove}
+                onMouseLeave={handleMouseLeave}
+                style={prefersReducedMotion ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
+                className="relative w-full h-full glass rounded-3xl border border-white/10 hover:border-accent-blue/40 overflow-hidden group shadow-xl shadow-black/30 hover:shadow-2xl hover:shadow-[#6C63FF]/15 transition-all duration-300"
+            >
+                {/* Project Image */}
+                <div className="h-52 sm:h-56 bg-[#13132A] flex items-center justify-center overflow-hidden border-b border-white/5 relative">
+                    {imgError ? (
+                        <div className="flex flex-col items-center gap-2 text-white/20">
+                            <ImageOff size={40} />
+                            <span className="text-xs uppercase tracking-widest">{project.title}</span>
+                        </div>
+                    ) : (
+                        <>
+                            <Image
+                                src={project.image}
+                                alt={`${project.title} - Full Stack Web Application project by Vetrivel Murugan`}
+                                fill
+                                unoptimized
+                                onError={() => setImgError(true)}
+                                className="object-cover transition-transform duration-700 ease-out opacity-80 group-hover:opacity-100 group-hover:scale-108"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D1A]/85 via-[#0D0D1A]/20 to-transparent z-10" />
+                            {project.badge && (
+                                <span className="absolute top-3 right-3 z-20 text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-accent-violet/90 text-white border border-white/10 shadow">
+                                    {project.badge}
+                                </span>
+                            )}
+                        </>
+                    )}
+                </div>
+
+                <div className="p-6 flex flex-col justify-between" style={{ transform: "translateZ(14px)" }}>
+                    <div>
+                        <div className="flex flex-wrap gap-2 mb-3">
+                            {project.tags.map(tag => (
+                                <span key={tag} className="text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/5 text-white/50 border border-white/10">{tag}</span>
+                            ))}
+                        </div>
+                        <h3 className="text-xl font-bold mb-2 group-hover:text-accent-blue transition-colors">{project.title}</h3>
+                        <p className="text-sm text-white/55 line-clamp-3 mb-5 leading-relaxed">{project.description}</p>
                     </div>
-                ) : (
-                    <>
-                        <Image
-                            src={project.image}
-                            alt={`${project.title} - Full Stack Web Application project by Vetrivel Murugan`}
-                            fill
-                            unoptimized
-                            onError={() => setImgError(true)}
-                            className="object-cover transition-transform duration-500 ease-in-out opacity-70 group-hover:opacity-100 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D1A]/80 to-transparent z-10" />
-                        {project.badge && (
-                            <span className="absolute top-3 right-3 z-20 text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-accent-violet/90 text-white border border-white/10 shadow">
-                                {project.badge}
-                            </span>
-                        )}
-                    </>
-                )}
-            </div>
 
-            <div className="p-6">
-                <div className="flex flex-wrap gap-2 mb-3">
-                    {project.tags.map(tag => (
-                        <span key={tag} className="text-[10px] uppercase tracking-widest px-2 py-1 rounded-full bg-white/5 text-white/40 border border-white/5">{tag}</span>
-                    ))}
+                    <div className="flex flex-wrap items-center gap-3">
+                        <a
+                            href={project.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#6C63FF] to-[#5b52f5] text-white text-xs font-bold uppercase tracking-widest hover:shadow-lg hover:shadow-[#6C63FF]/30 hover:-translate-y-0.5 transition-all"
+                        >
+                            <ExternalLink size={13} /> Live Demo
+                        </a>
+                        <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-2 px-5 py-2.5 rounded-full glass border border-white/10 text-white/70 text-xs font-bold uppercase tracking-widest hover:border-white/30 hover:text-white hover:-translate-y-0.5 transition-all"
+                        >
+                            <Github size={13} /> GitHub
+                        </a>
+                    </div>
                 </div>
-                <h3 className="text-xl font-bold mb-2 group-hover:text-accent-blue transition-colors">{project.title}</h3>
-                <p className="text-sm text-white/50 line-clamp-3 mb-5">{project.description}</p>
-
-                <div className="flex items-center gap-3">
-                    <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#6C63FF] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#6C63FF]/80 transition-all"
-                    >
-                        <ExternalLink size={13} /> Live Demo
-                    </a>
-                    <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-4 py-2 rounded-full glass border border-white/10 text-white/60 text-xs font-bold uppercase tracking-widest hover:border-white/30 hover:text-white transition-all"
-                    >
-                        <Github size={13} /> GitHub
-                    </a>
-                </div>
-            </div>
-        </motion.div>
+            </motion.div>
+        </div>
     );
 }
